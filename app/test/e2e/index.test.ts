@@ -18,6 +18,14 @@ test('renders the French home page', async ({ page }) =>
 	).toBeVisible()
 });
 
+test('switches locale from the language select', async ({ page }) =>
+{
+	await page.goto('/')
+	await page.locator('starlight-lang-select select').first().selectOption({ label: 'Français' })
+	await expect(page).toHaveURL(/\/fr\/$/)
+	await expect(page).toHaveTitle('Bienvenue | Starlight Template')
+});
+
 test('shows the 404 page for unknown routes', async ({ page }) =>
 {
 	const response = await page.goto('/does-not-exist')
