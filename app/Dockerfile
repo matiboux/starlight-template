@@ -17,8 +17,8 @@ ARG UID=1001
 # Upstream images
 
 FROM alpine:3.24 AS alpine_upstream
-FROM node:24-slim AS node_upstream
-FROM nginx:1.30-alpine AS nginx_upstream
+FROM node:26-slim AS node_upstream
+FROM nginx:1.31-alpine AS nginx_upstream
 
 
 # --
@@ -157,6 +157,13 @@ FROM node_build_base AS source_prod_build
 ARG APP_ENV=prod
 ENV APP_ENV=${APP_ENV}
 ENV NODE_ENV=production
+
+# Install & configure git, used to fetch history during build
+# hadolint ignore=DL3008
+RUN --mount=type=cache,target=/var/cache/apt \
+	apt-get update && \
+	apt-get install -y --no-install-recommends git && \
+	git config --global --add safe.directory /app
 
 # Copy dev dependencies & source code
 COPY --from=source_dev --link /app/ ./
