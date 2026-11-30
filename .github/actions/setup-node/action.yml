@@ -16,13 +16,13 @@ runs:
   steps:
 
     - name: Install pnpm
-      uses: pnpm/action-setup@v4
+      uses: pnpm/action-setup@v6
       with:
         version: 12
         package_json_file: ${{ inputs.working-directory }}/package.json
 
     - name: Install Node
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
         node-version: 24
         # The pnpm store only exists once dependencies are installed
