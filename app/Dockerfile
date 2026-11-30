@@ -158,6 +158,12 @@ ARG APP_ENV=prod
 ENV APP_ENV=${APP_ENV}
 ENV NODE_ENV=production
 
+# Install & configure git, used to fetch history during build
+RUN --mount=type=cache,target=/var/cache/apt \
+	apt-get update && \
+	apt-get install -y git && \
+	git config --global --add safe.directory /app
+
 # Copy dev dependencies & source code
 COPY --from=source_dev --link /app/ ./
 
