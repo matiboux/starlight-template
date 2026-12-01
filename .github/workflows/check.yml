@@ -161,7 +161,7 @@ jobs:
   # Test Unit job
   test-unit:
     name: Test Unit
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     # Only run if:
@@ -312,7 +312,7 @@ jobs:
   # Lint Docker job
   lint-docker:
     name: Lint Docker
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
 
     # Only run if:
