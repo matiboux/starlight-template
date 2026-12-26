@@ -5,3 +5,5 @@ allowBuilds:
 overrides:
   css-select@<7.0.0: ^7.0.0
   css-what@<8.1.0: ^8.1.0
+  # Starlight 0.43 supplies markdown-satteri 0.4, mdx 8.2 requires 0.5
+  '@astrojs/mdx': ~8.1.6
