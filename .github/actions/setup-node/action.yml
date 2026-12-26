@@ -24,7 +24,7 @@ runs:
     - name: Install Node
       uses: actions/setup-node@v7
       with:
-        node-version: 24
+        node-version: 26
         # The pnpm store only exists once dependencies are installed
         cache: ${{ inputs.install != 'false' && 'pnpm' || '' }}
         cache-dependency-path: ${{ inputs.working-directory }}/pnpm-lock.yaml
