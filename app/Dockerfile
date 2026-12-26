@@ -169,21 +169,21 @@ RUN --mount=type=cache,target=/var/cache/apt \
 COPY --from=source_dev --link /app/ ./
 
 # Set app environment variables
-# : Deployment configuration
+# : Deployment
 ARG GITHUB_REPOSITORY_URL=''
 ENV GITHUB_REPOSITORY_URL=${GITHUB_REPOSITORY_URL}
 ARG GITHUB_SHA=''
 ENV GITHUB_SHA=${GITHUB_SHA}
 ARG VERSION_TAG=''
 ENV VERSION_TAG=${VERSION_TAG}
-# : Astro configuration
+# : Astro
 ARG ASTRO_SITE_URL=''
 ENV ASTRO_SITE_URL=${ASTRO_SITE_URL}
 ARG ASTRO_BASE_PATH=''
 ENV ASTRO_BASE_PATH=${ASTRO_BASE_PATH}
 ARG ASTRO_ASSETS_PREFIX=''
 ENV ASTRO_ASSETS_PREFIX=${ASTRO_ASSETS_PREFIX}
-# : Application configuration
+# : Application (app env vars)
 # Add env vars for your application here.
 
 # Build application in dist/ directory
